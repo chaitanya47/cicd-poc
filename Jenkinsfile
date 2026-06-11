@@ -1,7 +1,7 @@
 pipeline {
 	agent any
 	environment {
-		IMAGE = "DOCKERHUB_USER/cicd-poc"
+		IMAGE = "chay47/cicd-poc"
 		TAG = "${env.BUILD_NUMBER}"
 	}
 	stages {
@@ -28,7 +28,7 @@ pipeline {
 		}
 		stage('Deploy to Kubernetes') {
 			steps {
-				sh "sed -i 's|DOCKERHUB_USER/cicd-poc:latest|${IMAGE}:${TAG}|g' k8s-deployment.yaml"
+				sh "sed -i 's|chay47/cicd-poc:latest|${IMAGE}:${TAG}|g' k8s-deployment.yaml"
 				sh "kubectl apply -f k8s-deployment.yaml"
 				sh "kubectl rollout status deployment/cicd-app"
 			}
