@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
       - name: cicd-app
-        image: DOCKERHUB_USER/cicd-poc:latest
+        image: chay47/cicd-poc:latest
         ports:
         - containerPort: 5000
         livenessProbe:
